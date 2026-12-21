@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CivicFix — Report a civic issue</title>
+<link rel="stylesheet" href="/css/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+<div class="app-shell">
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-mark">CIVIC<span>FIX</span></span>
+      <span class="brand-sub">Field Report</span>
+    </div>
+    <a href="/admin.html" class="nav-link">Admin ↗</a>
+  </div>
+
+  <!-- Step 1: Photo -->
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-title">Photograph the issue</div>
+  </div>
+  <div class="step-body">
+    <div class="dropzone" id="dropzone">
+      <input type="file" id="photoInput" accept="image/*" capture="environment" />
+      <img id="photoPreview" style="display:none" alt="Preview of uploaded photo" />
+      <div class="dropzone-hint" id="dropzoneHint">Tap to take a photo or choose one from your gallery</div>
+    </div>
+  </div>
+
+  <!-- Step 2: Location -->
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-title">Confirm the location</div>
+  </div>
+  <div class="step-body">
+    <div class="geo-row" style="margin-bottom:12px;">
+      <button class="btn" id="locateBtn" type="button">Use my location</button>
+      <span class="geo-status" id="geoStatus">No location set — tap the map to drop a pin</span>
+    </div>
+    <div id="map" style="height:220px;"></div>
+  </div>
+
+  <!-- Step 3: Description -->
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-title">Describe it (optional)</div>
+  </div>
+  <div class="step-body">
+    <div class="field">
+      <textarea id="description" rows="3" maxlength="200" placeholder="e.g. Deep pothole blocking the left lane near the bus stop"></textarea>
+      <div class="char-count"><span id="charCount">0</span>/200</div>
+    </div>
+
+    <div id="detectPanel" class="detect-panel" style="display:none;">
+      <div class="detect-row">
+        <span class="detect-label">Detected category</span>
+        <select class="category-select" id="categorySelect">
+          <option>Pothole</option>
+          <option>Garbage</option>
+          <option>Water Leak</option>
+          <option>Streetlight Failure</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="detect-row">
+        <span class="detect-label">Confidence</span>
+        <span class="detect-value" id="confidenceValue">—</span>
+      </div>
+      <div class="detect-row">
+        <span class="detect-label">Estimated priority</span>
+        <span class="detect-value" id="priorityValue">—</span>
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-block" id="submitBtn" type="button" style="margin-top:18px;">Submit report</button>
+  </div>
+
+  <!-- My reports -->
+  <div class="step" style="margin-top:30px;">
+    <div class="step-num">✓</div>
+    <div class="step-title">My reports</div>
+  </div>
+  <div class="step-body" id="myReports">
+    <div class="empty-state"><strong>Nothing filed yet</strong>Reports you submit on this device will show up here.</div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

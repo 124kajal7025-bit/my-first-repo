@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CivicFix — Admin dashboard</title>
+<link rel="stylesheet" href="/css/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+<!-- Login gate -->
+<div class="login-shell" id="loginShell">
+  <div class="brand" style="justify-content:center; margin-bottom:18px;">
+    <span class="brand-mark">CIVIC<span>FIX</span></span>
+    <span class="brand-sub">Dispatch</span>
+  </div>
+  <div class="card">
+    <div class="field" style="text-align:left;">
+      <label for="adminCode">Admin code</label>
+      <input type="text" id="adminCode" placeholder="Enter access code" />
+    </div>
+    <button class="btn btn-primary btn-block" id="loginBtn">Enter dashboard</button>
+    <div class="mono-note">Demo auth only. Default code: civicfix-admin<br/>Set ADMIN_CODE env var to change it.</div>
+  </div>
+</div>
+
+<!-- Dashboard -->
+<div class="admin-shell" id="dashboardShell" style="display:none;">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-mark">CIVIC<span>FIX</span></span>
+      <span class="brand-sub">Dispatch</span>
+    </div>
+    <a href="/index.html" class="nav-link">Citizen view ↗</a>
+  </div>
+
+  <div class="stats-row" id="statsRow"></div>
+
+  <div class="filter-row">
+    <select id="filterCategory">
+      <option value="">All categories</option>
+      <option>Pothole</option>
+      <option>Garbage</option>
+      <option>Water Leak</option>
+      <option>Streetlight Failure</option>
+      <option>Other</option>
+    </select>
+    <select id="filterStatus">
+      <option value="">All statuses</option>
+      <option>Submitted</option>
+      <option>Acknowledged</option>
+      <option>In Progress</option>
+      <option>Resolved</option>
+    </select>
+    <select id="filterPriority">
+      <option value="">All priorities</option>
+      <option>Critical</option>
+      <option>High</option>
+      <option>Medium</option>
+      <option>Low</option>
+    </select>
+    <button class="btn" id="refreshBtn">Refresh</button>
+  </div>
+
+  <div class="admin-grid">
+    <div id="adminMap" style="height:640px;"></div>
+    <div class="queue-list" id="queueList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

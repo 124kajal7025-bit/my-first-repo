@@ -1,0 +1,16 @@
+{
+  "name": "civicfix-server",
+  "version": "1.0.0",
+  "description": "CivicFix backend - civic issue reporting API with auto-categorization and priority scoring",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}

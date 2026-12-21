@@ -1,0 +1,6 @@
+node_modules/
+server/uploads/*
+!server/uploads/.gitkeep
+server/data/reports.json
+.env
+.DS_Store
